@@ -6,7 +6,7 @@ require (
 	github.com/aws/aws-lambda-go v1.55.1
 	github.com/aws/aws-sdk-go-v2 v1.48.1
 	github.com/aws/aws-sdk-go-v2/config v1.33.22
-	github.com/aws/aws-sdk-go-v2/service/ssm v1.84.0
+	github.com/aws/aws-sdk-go-v2/service/ssm v1.84.1
 	github.com/cockroachdb/errors v1.14.0
 	github.com/getsentry/sentry-go v0.50.0
 	github.com/jarcoal/httpmock v1.4.2
