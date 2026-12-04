@@ -81,6 +81,10 @@ TRUNCATE_LINES=5 \
 * `SENTRY_DSN`
   * [Sentry](https://sentry.io/) DSN
   * e.g. `https://xxxxxxxxxxxxx@sentry.example.com/0000000`
+* `SENTRY_TAGS`
+  * Optional tags to attach to Sentry events.
+  * Use space-separated `key:value` pairs. Entries without a colon or with an empty key or value are ignored.
+  * e.g. `SENTRY_TAGS="key1:value1 key2:value2"`
 * `DEBUG_LOGGING`
   * Output debug log if non-empty character set
   * e.g. `DEBUG_LOGGING=1`

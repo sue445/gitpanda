@@ -29,6 +29,8 @@ var truncateLines = 0
 
 var sentryDsn = ""
 
+var sentryTags = ""
+
 func init() {
 	flag.BoolVar(&isPrintVersion, "version", false, "Whether showing version")
 
@@ -40,6 +42,10 @@ func init() {
 
 	if os.Getenv("SENTRY_DSN") != "" {
 		sentryDsn = os.Getenv("SENTRY_DSN")
+	}
+
+	if os.Getenv("SENTRY_TAGS") != "" {
+		sentryTags = os.Getenv("SENTRY_TAGS")
 	}
 
 	if s := os.Getenv("TRUNCATE_LINES"); s != "" {

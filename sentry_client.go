@@ -2,11 +2,13 @@ package main
 
 import (
 	"fmt"
+	"net/http"
+	"time"
+
 	"github.com/cockroachdb/errors"
 	"github.com/getsentry/sentry-go"
 	sentryhttp "github.com/getsentry/sentry-go/http"
-	"net/http"
-	"time"
+	"github.com/sue445/gitpanda/util"
 )
 
 // SentryClient wraps sentry
@@ -19,7 +21,7 @@ type SentryClient struct {
 type Close func()
 
 // NewSentryClient returns new SentryClient instance
-func NewSentryClient(dsn string, debug bool) (*SentryClient, Close, error) {
+func NewSentryClient(dsn string, tags string, debug bool) (*SentryClient, Close, error) {
 	if dsn != "" {
 		err := sentry.Init(sentry.ClientOptions{
 			Dsn:     dsn,
@@ -29,6 +31,13 @@ func NewSentryClient(dsn string, debug bool) (*SentryClient, Close, error) {
 
 		if err != nil {
 			return nil, nil, errors.WithStack(err)
+		}
+
+		m := util.ParseTags(tags)
+		if len(m) > 0 {
+			sentry.ConfigureScope(func(scope *sentry.Scope) {
+				scope.SetTags(m)
+			})
 		}
 	}
 

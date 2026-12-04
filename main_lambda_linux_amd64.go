@@ -28,7 +28,7 @@ func lambdaHandler(_ context.Context, request events.APIGatewayProxyRequest) (ev
 		fmt.Printf("[DEBUG] lambdaHandler: body=%s\n", body)
 	}
 
-	sentryClient, releaseSentry, err := NewSentryClient(sentryDsn, isDebugLogging)
+	sentryClient, releaseSentry, err := NewSentryClient(sentryDsn, sentryTags, isDebugLogging)
 	if err != nil {
 		fmt.Printf("Sentry initialization failed: %v\n", err)
 	}

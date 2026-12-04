@@ -37,6 +37,9 @@ spec:
             - name: DEBUG_LOGGING
               value: "1"
 
+            - name: SENTRY_TAGS
+              value: "service:gitpanda"
+
             # Get credentials from SecretManager
             # c.f. https://cloud.google.com/run/docs/configuring/secrets
             - name: GITLAB_PRIVATE_TOKEN

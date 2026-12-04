@@ -30,7 +30,7 @@ func main() {
 		port = "8000"
 	}
 
-	sentryClient, releaseSentry, err := NewSentryClient(sentryDsn, isDebugLogging)
+	sentryClient, releaseSentry, err := NewSentryClient(sentryDsn, sentryTags, isDebugLogging)
 	if err != nil {
 		fmt.Printf("Sentry initialization failed: %v\n", err)
 	}
