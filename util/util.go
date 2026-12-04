@@ -70,3 +70,28 @@ func WithDebugLogging[T any](label string, isDebugLogging bool, fn func() (*T, e
 
 	return ret, nil
 }
+
+// ParseTags parses tags string to map. argument accepts space-separated key:value pairs (e.g., "key1:value1 key2:value2")
+func ParseTags(tags string) map[string]string {
+	if tags == "" {
+		return map[string]string{}
+	}
+
+	m := map[string]string{}
+	pairs := strings.SplitSeq(tags, " ")
+
+	for pair := range pairs {
+		kv := strings.SplitN(pair, ":", 2)
+		if len(kv) < 2 {
+			continue
+		}
+		k := strings.TrimSpace(kv[0])
+		v := strings.TrimSpace(kv[1])
+
+		if k != "" && v != "" {
+			m[k] = v
+		}
+	}
+
+	return m
+}

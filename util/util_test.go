@@ -152,3 +152,37 @@ func TestFormatMarkdownForSlack(t *testing.T) {
 		})
 	}
 }
+
+func TestParseTags(t *testing.T) {
+	tests := []struct {
+		tags string
+		want map[string]string
+	}{
+		{
+			tags: "",
+			want: map[string]string{},
+		},
+		{
+			tags: "key1:value1",
+			want: map[string]string{"key1": "value1"},
+		},
+		{
+			tags: "key1:value1 key2:value2",
+			want: map[string]string{"key1": "value1", "key2": "value2"},
+		},
+		{
+			tags: "key1:value1 url:https://example.com",
+			want: map[string]string{"key1": "value1", "url": "https://example.com"},
+		},
+		{
+			tags: "key1:value1 invalid",
+			want: map[string]string{"key1": "value1"},
+		},
+	}
+	for _, tt := range tests {
+		t.Run(tt.tags, func(t *testing.T) {
+			got := ParseTags(tt.tags)
+			assert.Equal(t, tt.want, got)
+		})
+	}
+}
