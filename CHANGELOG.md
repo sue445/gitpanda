@@ -1,7 +1,14 @@
 ## Unreleased
-[full changelog](http://github.com/sue445/gitpanda/compare/v1.1.0...main)
+[full changelog](http://github.com/sue445/gitpanda/compare/v1.2.0...main)
 
-## [v1.0.5](https://github.com/sue445/gitpanda/releases/tag/v1.1.0)
+## [v1.2.0](https://github.com/sue445/gitpanda/releases/tag/v1.2.0)
+[full changelog](http://github.com/sue445/gitpanda/compare/v1.1.0...v1.2.0)
+
+* Support `SENTRY_TAGS`
+  * https://github.com/sue445/gitpanda/pull/2211
+* Upgrade dependencies
+
+## [v1.1.0](https://github.com/sue445/gitpanda/releases/tag/v1.1.0)
 [full changelog](http://github.com/sue445/gitpanda/compare/v1.0.5...v1.1.0)
 
 * Migrate Docker image to Distroless
